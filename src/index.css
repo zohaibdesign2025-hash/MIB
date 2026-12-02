@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+:root {
+  /* Mums in Bahrain Brand Palette + Mestra Editorial Surface Architecture */
+  --mib-paper: #faf9f5;
+  --mib-card: #ffffff;
+  --mib-sunk: #f1efe8;
+  --mib-ink: #1f2421;
+  --mib-ink-2: #434c47;
+  --mib-muted: #5e6862;
+  --mib-line: #e2dfd6;
+  --mib-line-2: #cfc9bc;
+
+  /* Exact mumsinbahrain.net Brand Colors */
+  --mib-red: #cd0f41;
+  --mib-red-dark: #a60a33;
+  --mib-red-soft: #fdecf0;
+  --mib-green: #a3cd39;
+  --mib-green-deep: #5a7b0b;
+  --mib-green-soft: #f0f7dc;
+  --mib-orange: #f99128;
+  --mib-orange-soft: #fef2e4;
+  --mib-purple: #8906a1;
+  --mib-purple-soft: #f6e8f9;
+  --mib-teal: #1c9a86;
+  --mib-teal-soft: #e3f7f4;
+
+  /* Mestra Typography System */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--mib-paper);
+    color: var(--mib-ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--mib-paper);
+    color: var(--mib-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--mib-green-soft);
+    color: var(--mib-ink);
+  }
+}
+
+/* Mestra Editorial Typography Helpers */
+.m-serif {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.m-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.m-playful {
+  font-family: "Fredoka", var(--font-ui);
+}
+
+.m-d1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.15rem, 3.3vw, 3.25rem);
+  line-height: 1.07;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.m-d2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3vw, 2.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.m-d3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* Mestra Hand-Painted Swash Underline */
+.s-swash {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.22em;
+}
+
+.s-swash::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 0.16em;
+  background: linear-gradient(90deg, var(--mib-red), var(--mib-orange) 55%, var(--mib-green));
+  transform-origin: left center;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9.6C52 4.8 118 2.6 190 2.9c44 .2 80 1.4 108 3.1-34-.2-70 .1-108 1.2C122 9 56 11.2 3.4 13.2 1 13.3.2 9.9 2 9.6Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9.6C52 4.8 118 2.6 190 2.9c44 .2 80 1.4 108 3.1-34-.2-70 .1-108 1.2C122 9 56 11.2 3.4 13.2 1 13.3.2 9.9 2 9.6Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  animation: s-swash-draw 0.9s 0.35s var(--ease-editorial) backwards;
+}
+
+@keyframes s-swash-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Mestra Animated Dot-Matrix Showcase Canvas */
+@keyframes dot-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 28px 28px;
+  }
+}
+
+.s-dot-canvas {
+  background-color: var(--mib-card);
+  background-image: radial-gradient(color-mix(in srgb, var(--mib-ink) 10%, transparent) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+  animation: dot-drift 22s linear infinite;
+}
+
+/* Animated Paper Wave Grid Pattern for Sections */
+@keyframes pattern-pan {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 64px 32px;
+  }
+}
+
+.mib-animated-pattern {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(205, 15, 65, 0.065) 1px, transparent 0),
+    radial-gradient(circle at 17px 17px, rgba(163, 205, 57, 0.09) 1.2px, transparent 0);
+  background-size: 32px 32px;
+  animation: pattern-pan 28s linear infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.mib-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: dash-flow 3.6s linear infinite;
+}
+
+/* Mestra Text Arrow Link */
+.s-tlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--mib-red);
+  text-decoration: none;
+  transition: color 150ms var(--ease-editorial);
+}
+
+.s-tlink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--mib-red) 40%, transparent);
+}
+
+.s-tlink svg {
+  transition: transform 180ms var(--ease-editorial);
+}
+
+.s-tlink:hover svg {
+  transform: translateX(3px);
+}
+
+/* Mestra Framed Page Gutter Borders */
+.s-frame-rail {
+  border-inline: 1px solid color-mix(in srgb, var(--mib-line) 75%, transparent);
+}
+
+@media (max-width: 768px) {
+  .s-frame-rail {
+    border-inline: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

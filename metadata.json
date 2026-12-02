@@ -1,0 +1,8 @@
+{
+  "name": "Remix Mums in Bahrain | Bahrain Family Guide | Kingdom of Bahrain",
+  "description": "Mums in Bahrain are social networks for mothers to connect, share information, advices, find and offer support and be inspired. We aim to be a hub of information and support, to help everyone get the most of life in Bahrain, providing information and phone numbers for everything including schools, nurseries, healthcare, entertainment, shopping, restaurants, sport and",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
